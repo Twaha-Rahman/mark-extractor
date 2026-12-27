@@ -14,6 +14,8 @@ Browser -> Caddy -> client (static files)
                                     -> extractor (internal only)
 ```
 
+See the [five-minute lab demo](docs/DEMO.md) for the architecture, sample files and offline setup.
+
 ## Prerequisites
 
 - **[Docker](https://www.docker.com/)** and **Docker Compose**
