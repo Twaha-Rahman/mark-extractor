@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-const COLORS = { roll: "#548763", mark: "#c39a51", row: "#6396bc" };
+const COLORS = { roll: "#548763", mark: "#c39a51", row: "#6396bc", export: "#678fba" };
 
 // `box` is [left, top, right, bottom] as fractions of the page.
-function Outline({ box: [left, top, right, bottom], color, fill = 0.02, dashed }) {
+export function Outline({ box: [left, top, right, bottom], color, fill = 0.02, dashed }) {
   return (
     <rect
       x={left * 1000}
@@ -76,7 +76,7 @@ export function DrawingLayer({ field, onDraw }) {
   return (
     <svg
       {...svgProps}
-      aria-label={`Draw the ${field === "roll" ? "roll" : "marks"} column`}
+      aria-label={field === "export" ? "Draw a source column" : `Draw the ${field === "roll" ? "roll" : "marks"} column`}
       onPointerDown={(event) => {
         event.preventDefault();
         event.currentTarget.setPointerCapture(event.pointerId);
